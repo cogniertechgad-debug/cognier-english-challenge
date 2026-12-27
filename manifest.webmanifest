@@ -1,0 +1,16 @@
+{
+  "name": "Cognier Tech 30 Days English Challenge",
+  "short_name": "Cognier English",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3faff",
+  "theme_color": "#e8f8ff",
+  "icons": [
+    {
+      "src": "assets/cognier-logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf8ff">
+  <meta name="description" content="Cognier Technology - 30 Days English Challenge">
+  <title>30 Days English Challenge | Cognier Technology</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/cognier-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/cognier-logo.webp" alt="Cognier Technology logo"><div><strong>COGNIER TECH</strong><small>30 DAYS ENGLISH CHALLENGE</small></div></div>
+    <button id="adminOpen" class="quiet" type="button">Admin</button>
+  </header>
+
+  <main>
+    <section id="registration" class="panel registration">
+      <p class="eyebrow">FREE STUDENT PROGRAM</p>
+      <h1>Learn Today.<br><span>Speak Confidently Tomorrow.</span></h1>
+      <p class="muted">30 दिवसांचा English learning प्रवास आजच सुरू करा.</p>
+      <form id="registrationForm">
+        <label>तुमचे पूर्ण नाव / Full Name<input id="studentName" required maxlength="70" autocomplete="name" placeholder="Enter your name"></label>
+        <label>WhatsApp Number<input id="studentPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number"></label>
+        <label class="consent"><input id="consent" type="checkbox" required> माझी माहिती Cognier Technology कडे registration आणि student count साठी पाठवण्यास मी संमती देतो/देते.</label>
+        <button class="primary" type="submit">Start Learning</button>
+        <p id="registrationMessage" class="small muted">तुमचे Notes आणि Voice Recordings या Device मध्येच Save होतील.</p>
+      </form>
+    </section>
+
+    <section id="app" hidden>
+      <div class="welcome panel">
+        <div><p class="eyebrow">WELCOME TO COGNIER TECH</p><h1>Hello, <span id="welcomeName">Student</span>!</h1><p class="muted">आजचा छोटा सराव उद्याचा आत्मविश्वास वाढवेल.</p></div>
+        <div class="progress-wrap"><strong id="progressText">0 / 30 Days</strong><div class="progress"><i id="progressBar"></i></div><small id="wordCount">0 vocabulary words learned</small></div>
+      </div>
+      <div class="section-head"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>30-Day Dashboard</h2></div><button id="continueBtn" class="primary compact">Continue Learning</button></div>
+      <div id="dayGrid" class="day-grid"></div>
+      <section id="lesson" class="panel lesson" hidden>
+        <div class="lesson-head"><div><p class="eyebrow" id="dayLabel">DAY 1</p><h2 id="lessonTitle"></h2><p id="lessonFocus" class="muted"></p></div><button id="backDashboard" class="quiet">← Dashboard</button></div>
+        <div class="lesson-block"><h3>1. Grammar Focus</h3><h4 id="grammarTitle"></h4><p id="grammarExplain"></p><p id="grammarMarathi" class="marathi"></p></div>
+        <div class="lesson-block"><h3>2. Tense Focus</h3><h4 id="tenseTitle"></h4><p id="tenseExplain"></p><p id="tenseMarathi" class="marathi"></p></div>
+        <div class="lesson-block"><h3>3. Practice Sentences</h3><p class="muted small">मोठ्याने वाचा आणि अर्थ समजून घ्या.</p><ol id="sentences"></ol></div>
+        <div class="lesson-block"><h3>4. Daily Vocabulary – 10 Words</h3><div class="table-scroll"><table><thead><tr><th>Word</th><th>Marathi Meaning</th><th>Example</th></tr></thead><tbody id="vocabulary"></tbody></table></div></div>
+        <div class="lesson-block"><h3>5. Speaking Practice</h3><p id="speakingPrompt"></p><div class="recorder"><button id="recordBtn" class="primary compact">● Record</button><button id="stopBtn" class="quiet compact" disabled>Stop</button><span id="recordStatus" class="small muted">Recording तुमच्या Device मध्ये Save होईल.</span></div><audio id="audioPlayback" controls hidden></audio><button id="deleteAudio" class="text-button" hidden>Delete recording</button></div>
+        <div class="lesson-block"><h3>6. Write Here – तुमचा सराव</h3><p class="muted small">स्वतःची वाक्ये, उत्तरे किंवा Notes इथे लिहा. Auto-save होईल.</p><textarea id="notes" rows="6" placeholder="Write your practice here..."></textarea><p id="saveStatus" class="small muted">Saved on this device.</p></div>
+        <div class="lesson-block"><h3>7. Daily Task</h3><p id="dailyTask"></p><label class="checkline"><input type="checkbox" id="taskCheck"> मी आजचा Speaking / Writing Task पूर्ण केला आहे.</label></div>
+        <div class="lesson-actions"><button id="completeBtn" class="primary">Mark Day as Completed</button><button id="nextBtn" class="quiet">Next Day →</button></div>
+      </section>
+    </section>
+
+    <section id="adminPanel" class="panel" hidden>
+      <p class="eyebrow">COGNIER TECHNOLOGY</p><h2>Admin – Student Count</h2>
+      <p class="muted">हा विभाग फक्त एकूण registrations दाखवतो. विद्यार्थ्यांची वैयक्तिक learning progress दाखवत नाही.</p>
+      <div class="count-card"><strong id="totalStudents">—</strong><span>Total registered students</span></div>
+      <p id="adminStatus" class="small muted">Google Sheet connection configure केल्यावर संख्या दिसेल.</p>
+      <button id="refreshCount" class="primary compact">Refresh Count</button>
+      <button id="closeAdmin" class="quiet compact">Back to Portal</button>
+    </section>
+  </main>
+  <footer><strong>COGNIER TECHNOLOGY</strong><br>Shop No. 2, Kadakane Apartment, Azad Road, Gadhinglaj<br><small>Learn • Practice • Speak • Improve</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
