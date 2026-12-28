@@ -88,7 +88,7 @@ $("recordBtn").onclick=async()=>{
 };
 $("stopBtn").onclick=()=>{if(mediaRecorder&&mediaRecorder.state!=="inactive")mediaRecorder.stop();$("recordBtn").disabled=false;$("stopBtn").disabled=true;};
 $("deleteAudio").onclick=async()=>{await removeAudio(currentDay+1);await loadAudio(currentDay+1)};
-$("adminOpen").onclick=()=>{show("adminPanel");refreshCount()};
+$("adminOpen").onclick=()=>{window.open(SCRIPT_URL+"?page=admin","_blank","noopener");};
 $("closeAdmin").onclick=()=>{if(student){show("app")}else show("registration")};
 $("refreshCount").onclick=refreshCount;
 function refreshCount(){
